@@ -388,6 +388,64 @@ Compound questions that require multiple reasoning steps further complicate sing
     ],
   },
 
+  greenops: {
+    id: 'greenops',
+    title: 'GreenOps AI',
+    emoji: '🌱',
+    category: 'AI/ML · Kubernetes · Multi-Cloud Optimization',
+    status: 'progress',
+    timeline: 'Oct 2026 – Present',
+    github: null,
+    live: null,
+    overview: 'An in-progress Kubernetes controller project that aims to forecast workload demand and optimize scaling and placement across multiple cloud environments, reducing cost while maintaining performance.',
+    shortDesc: 'Developing a Python-based Kubernetes controller for ML-driven demand forecasting and multi-cloud workload placement.',
+    stack: ['Kubernetes', 'Prometheus', 'Python', 'LSTM', 'Reinforcement Learning', 'Multi-cloud'],
+    stackCategories: {
+      'Cluster metrics': ['Prometheus'],
+      'Demand forecasting': ['Python', 'LSTM'],
+      'Scaling and placement': ['Reinforcement Learning', 'Kubernetes', 'Multi-cloud'],
+    },
+    problem: `Cloud bills can grow when workloads are over-provisioned or placed on a less suitable provider. Threshold-based autoscaling, such as the standard HPA, reacts after demand changes, which can lead to over-provisioning or missed service-level targets. Manual rebalancing across cloud providers does not scale, and idle or oversized resources waste money and energy.`,
+    solution: `The planned system combines forecasting, policy learning, and Kubernetes orchestration:
+
+- **Metrics collection** — Prometheus gathers resource and application metrics from the cluster.
+- **Demand forecasting** — A Python LSTM model uses historical metrics to predict upcoming workload demand, so scaling decisions can happen ahead of a spike.
+- **Decision making** — A reinforcement learning agent learns scaling and placement policies by balancing cost against performance.
+- **Kubernetes controller** — A custom controller applies those decisions to the cluster, scaling workloads and steering them across the cloud environments selected for the deployment.
+- **Research basis** — The design draws on published work on predictive and attention-based autoscaling.`,
+    features: [
+      'Prometheus-based collection of cluster resource and application metrics',
+      'LSTM forecasting of upcoming workload demand from historical metrics',
+      'Reinforcement learning for workload scaling and placement decisions',
+      'Cost and performance considered together in policy learning',
+      'Kubernetes controller planned to apply scaling and placement decisions',
+      'Multi-cloud placement with provider choices left flexible',
+    ],
+    architecture: `The planned flow begins with Prometheus collecting cluster and application metrics. A Python LSTM model forecasts upcoming demand from the historical metrics. A reinforcement learning agent uses the forecasts to learn scaling and placement policies that balance cost and performance. A custom Kubernetes controller is intended to apply those decisions across the project's selected cloud environments.`,
+    diagrams: [
+      {
+        title: 'Planned System Architecture',
+        code: `flowchart LR
+    Metrics["Prometheus
+Cluster and application metrics"] --> Forecast["Python LSTM
+Demand forecast"]
+    Forecast --> Policy["Reinforcement learning agent
+Scaling and placement policy"]
+    Policy --> Controller["Custom Kubernetes controller"]
+    Controller --> Workloads["Kubernetes workloads"]
+    Controller --> Clouds["Selected cloud environments"]
+    Workloads --> Metrics`
+      }
+    ],
+    deploymentNote: 'In development and not yet deployed. Results and a repository link will be added after evaluation.',
+    highlights: [
+      'Uses historical cluster metrics to forecast upcoming workload demand',
+      'Separates LSTM demand forecasting from reinforcement learning policy decisions',
+      'Targets workload scaling and placement across a flexible multi-cloud setup',
+      'Balances cost and performance in the planned decision policy',
+    ],
+  },
+
   scriptaura: {
     id: 'scriptaura',
     title: 'ScriptAura',
@@ -991,4 +1049,4 @@ const OTHER_PROJECTS = [
   },
 ];
 
-const FEATURED_ORDER = ['riskradar', 'routex', 'scriptaura', 'reetiverse', 'culturetrails'];
+const FEATURED_ORDER = ['riskradar', 'routex', 'greenops', 'scriptaura', 'reetiverse', 'culturetrails'];

@@ -265,7 +265,7 @@ function renderProjectDetail(p) {
   const statusHTML = p.status === 'completed'
     ? `<span class="status-badge status-completed"><span class="dot"></span>Completed</span>`
     : `<span class="status-badge status-progress"><span class="dot"></span>In progress</span>`;
-  const headerActionsHTML = `${p.id !== 'routex' ? `<a href="${p.github}" target="_blank" rel="noopener" class="btn btn-secondary">${icons.github} GitHub repository</a>` : ''}${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="btn btn-primary">${icons.external} Live demo</a>` : ''}`;
+  const headerActionsHTML = `${p.id !== 'routex' && p.github ? `<a href="${p.github}" target="_blank" rel="noopener" class="btn btn-secondary">${icons.github} GitHub repository</a>` : ''}${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="btn btn-primary">${icons.external} Live demo</a>` : ''}`;
 
   const diagramsHTML = (p.diagrams || []).map((d, i) => `
     <div class="mermaid-wrapper reveal">

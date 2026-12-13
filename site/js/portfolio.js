@@ -17,7 +17,7 @@ document.getElementById('skills-grid').innerHTML = skillGroups.map(([icon, name,
 
 document.getElementById('featured-projects-grid').innerHTML = FEATURED_ORDER.map((id, index) => {
   const project = PROJECTS[id];
-  const tone = ['project-tone-rose', 'project-tone-blue', 'project-tone-cream', 'project-tone-green', 'project-tone-gold'][index];
+  const tone = ['project-tone-rose', 'project-tone-blue', 'project-tone-cream', 'project-tone-green', 'project-tone-gold'][index % 5];
   return `<article class="project-card reveal ${tone}" data-project="${esc(project.id)}" tabindex="0" role="button" aria-label="Open ${esc(project.title)} case study">
     <div class="project-card-art" aria-hidden="true"><span class="project-number">0${index + 1}</span><span class="project-mark">${esc(project.emoji)}</span><span class="project-art-caption">${esc(project.category.split('·')[0].trim())}</span></div>
     <div class="project-card-body"><div class="project-card-meta"><span class="project-card-category">${esc(project.category)}</span><span class="status-badge ${project.status === 'completed' ? 'status-completed' : 'status-progress'}"><span class="dot"></span>${project.status === 'completed' ? 'Completed' : 'In progress'}</span></div>
